@@ -19,8 +19,11 @@ and font.
    short ASCII preview of the panel layout and its materials.
 3. **Name the controls.** Fold the parameters into as few knobs as the
    sound needs, and give them evocative, plain-word names that suit the
-   object (Ghosted's Haunt, Drift, Spook). Effects get a `stomp`
-   footswitch, on by default, unless the user says otherwise. Ask the
+   object (Ghosted's Distance, Drift, Spook). Every plugin gets a Blend
+   knob (`blend`, 100% by default) that mixes in the dry signal, and
+   effects get a `stomp` footswitch, on by default, unless the user says
+   otherwise. Blend keeps its name whatever the other knobs are called.
+   Ask the
    user to confirm the list, and where the version goes on the object
    (a model number on a base plate, a serial plate, small print under
    the wordmark).
