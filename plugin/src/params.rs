@@ -17,6 +17,8 @@ pub struct VentricleParams {
     pub cup: FloatParam,
     #[id = "level"]
     pub level: FloatParam,
+    #[id = "blend"]
+    pub blend: FloatParam,
     #[id = "stomp"]
     pub stomp: BoolParam,
 }
@@ -53,6 +55,7 @@ impl Default for VentricleParams {
             level: FloatParam::new("Level", s.level as f32, FloatRange::Linear { min: -24.0, max: 12.0 })
                 .with_unit(" dB")
                 .with_value_to_string(formatters::v2s_f32_rounded(1)),
+            blend: amount("Blend", s.blend),
             stomp: BoolParam::new("Stomp", s.stomp),
         }
     }
@@ -67,6 +70,7 @@ impl VentricleParams {
             vowel: self.vowel.value() as f64,
             cup: self.cup.value() as f64,
             level: self.level.value() as f64,
+            blend: self.blend.value() as f64,
             stomp: self.stomp.value(),
         }
     }

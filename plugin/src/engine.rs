@@ -16,13 +16,15 @@ pub struct Settings {
     pub cup: f64,
     /// Output level in dB.
     pub level: f64,
+    /// 0 to 1: how much of the effect is heard over the dry signal.
+    pub blend: f64,
     /// The footswitch. Off fades the effect out and passes the input.
     pub stomp: bool,
 }
 
 impl Default for Settings {
     fn default() -> Self {
-        Self { strain: 0.5, growl: 0.4, rasp: 0.4, vowel: 0.5, cup: 0.3, level: 0.0, stomp: true }
+        Self { strain: 0.5, growl: 0.4, rasp: 0.4, vowel: 0.5, cup: 0.3, level: 0.0, blend: 1.0, stomp: true }
     }
 }
 
@@ -165,20 +167,37 @@ struct Smooth {
     vowel: f64,
     cup: f64,
     gain: f64,
+    blend: f64,
 }
 
 impl Smooth {
     fn target(s: &Settings) -> Self {
-        Self { strain: s.strain, growl: s.growl, rasp: s.rasp, vowel: s.vowel, cup: s.cup, gain: db_to_gain(s.level) }
+        Self {
+            strain: s.strain,
+            growl: s.growl,
+            rasp: s.rasp,
+            vowel: s.vowel,
+            cup: s.cup,
+            gain: db_to_gain(s.level),
+            blend: s.blend,
+        }
     }
 
     fn glide(&mut self, to: &Self, c: f64) {
-        self.strain += (to.strain - self.strain) * c;
-        self.growl += (to.growl - self.growl) * c;
-        self.rasp += (to.rasp - self.rasp) * c;
-        self.vowel += (to.vowel - self.vowel) * c;
-        self.cup += (to.cup - self.cup) * c;
-        self.gain += (to.gain - self.gain) * c;
+        for (x, target) in [
+            (&mut self.strain, to.strain),
+            (&mut self.growl, to.growl),
+            (&mut self.rasp, to.rasp),
+            (&mut self.vowel, to.vowel),
+            (&mut self.cup, to.cup),
+            (&mut self.gain, to.gain),
+            (&mut self.blend, to.blend),
+        ] {
+            *x += (target - *x) * c;
+            if (target - *x).abs() < 1e-12 {
+                *x = target;
+            }
+        }
     }
 }
 
@@ -338,8 +357,9 @@ impl Engine {
             self.wet = flush(self.wet + (wet_target - self.wet) * self.glide);
             let (dl, dr) = (*l as f64, *r as f64);
             let scream = self.scream(0.5 * (dl + dr)) * self.smooth.gain;
-            *l = (dl + (scream - dl) * self.wet) as f32;
-            *r = (dr + (scream - dr) * self.wet) as f32;
+            let amount = self.wet * self.smooth.blend;
+            *l = (dl + (scream - dl) * amount) as f32;
+            *r = (dr + (scream - dr) * amount) as f32;
         }
     }
 }

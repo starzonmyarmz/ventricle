@@ -111,3 +111,22 @@ fn stomp_off_fades_to_the_dry_signal() {
     let tail = input.len() / 2;
     assert_eq!(output[tail..], input[tail..]);
 }
+
+#[test]
+fn no_blend_passes_input_through() {
+    let input = voice(160.0, 1.0, 0.5, 0.5);
+    let output = render(&input, Settings { blend: 0.0, ..Settings::default() });
+    let tail = input.len() / 2;
+    assert_eq!(output[tail..], input[tail..]);
+}
+
+#[test]
+fn half_blend_sits_between_dry_and_wet() {
+    let input = voice(160.0, 1.0, 0.5, 0.5);
+    let wet = render(&input, Settings::default());
+    let half = render(&input, Settings { blend: 0.5, ..Settings::default() });
+    let tail = input.len() / 2;
+    for i in tail..input.len() {
+        assert!((half[i] - (input[i] + wet[i]) / 2.0).abs() < 1e-5);
+    }
+}

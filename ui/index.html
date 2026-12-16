@@ -343,6 +343,16 @@
     &:active::after { scale: 0.94; }
   }
 
+  .trim {
+    --knob-size: 36px;
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 8px;
+    gap: 10px;
+
+    & .label { font-size: 18px; }
+  }
+
   .stamp {
     position: absolute;
     inset-block-end: 6px;
@@ -387,6 +397,7 @@
     <span class="led" id="led"></span>
     <div class="stomp-wrap"><button class="stomp" id="stomp" role="switch" aria-label="Stomp"></button></div>
     <span class="stamp" id="version"></span>
+    <div class="control trim" data-knob="blend"></div>
   </div>
 </main>
 
