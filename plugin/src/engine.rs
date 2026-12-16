@@ -173,12 +173,19 @@ impl Smooth {
     }
 
     fn glide(&mut self, to: &Self, c: f64) {
-        self.strain += (to.strain - self.strain) * c;
-        self.growl += (to.growl - self.growl) * c;
-        self.rasp += (to.rasp - self.rasp) * c;
-        self.vowel += (to.vowel - self.vowel) * c;
-        self.cup += (to.cup - self.cup) * c;
-        self.gain += (to.gain - self.gain) * c;
+        for (x, target) in [
+            (&mut self.strain, to.strain),
+            (&mut self.growl, to.growl),
+            (&mut self.rasp, to.rasp),
+            (&mut self.vowel, to.vowel),
+            (&mut self.cup, to.cup),
+            (&mut self.gain, to.gain),
+        ] {
+            *x += (target - *x) * c;
+            if (target - *x).abs() < 1e-12 {
+                *x = target;
+            }
+        }
     }
 }
 
