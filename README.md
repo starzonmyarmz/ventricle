@@ -46,7 +46,26 @@ arrow keys. Double-click a knob to reset it.
 
 ## Installing
 
-Download the zip from
+On macOS, with [Homebrew](https://brew.sh):
+
+```sh
+brew install --cask starzonmyarmz/tap/ventricle
+```
+
+The cask installs the VST3 and CLAP plugins and clears the quarantine
+flag, so macOS lets your DAW load them. If you installed Ventricle from
+the zip before, delete `Ventricle.vst3` and `Ventricle.clap` from
+`~/Library/Audio/Plug-Ins` first: Homebrew won't install over them.
+
+To install all of my plugins at once, trust the tap first, so Homebrew
+can load each plugin's cask:
+
+```sh
+brew trust --tap starzonmyarmz/tap
+brew install --cask starzonmyarmz/tap/audio-plugins
+```
+
+On Windows, or without Homebrew, download the zip from
 [Releases](https://github.com/starzonmyarmz/ventricle/releases/latest)
 and follow `INSTALL.txt` inside it. The plugin isn't signed or
 notarized, so macOS may need `xattr -dr com.apple.quarantine` on it
