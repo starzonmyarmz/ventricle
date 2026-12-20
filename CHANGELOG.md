@@ -4,6 +4,8 @@ What changed for people using Ventricle, newest first. Code-only work stays in t
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-19
+
 ### Added
 
 - A Blend knob in the corner by the footswitch, to mix the scream in with your clean voice instead of all or nothing.
